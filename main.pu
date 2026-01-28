@@ -1,0 +1,25 @@
+class ContaBancaria:
+   def __init__(self, íd, nome, saldo = 0):
+     self.íd = íd
+     self.nome = nome
+     self.saldo = saldo
+     
+   def __str__(self):
+     return f"A conta {self.íd} de {self.nome} tem {self.saldo:,.2f} de saldo"
+   def depositar(self, valor):
+     self.saldo = self.saldo + valor
+     print(f"deposito de valor {valor:.2f} autorizado")
+     
+   def saque(self, valor):
+     if valor >= self.saldo:
+       print(f"O saque de {valor:,.2f} não foi autorizado pelo banco")
+     else:
+       self.saldo = self.saldo - valor
+       print(f"Foi sacado {valor:,.2f}")
+
+c1 = ContaBancaria(112, "Gustavo", 3000)
+print(c1)
+c1.depositar(500)
+print(c1)
+c1.saque(10000)
+print(c1)
